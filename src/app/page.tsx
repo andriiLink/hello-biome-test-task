@@ -6,18 +6,16 @@ import { MicroorganismCard } from '@/components/MicroorganismCard';
 export default async function Home({ 
   searchParams 
 }: {searchParams: Promise<{
-  sort?: MicroorganismItemType['abundance'],
-  sortOrder?: 'asc' | 'desc',
   filter?: MicroorganismItemType['type'],
+  sortOrder?: 'asc' | 'desc',
 }>}) {
   const dataFromAPI = await fetchDataFromAPI();
 
-  const { sort, sortOrder, filter } = await searchParams;
+  const { filter, sortOrder } = await searchParams;
 
   const handlePrepareData = (
-      sort: MicroorganismItemType['abundance'] | undefined, 
-      sortOrder: 'asc' | 'desc' | undefined, 
       filter: MicroorganismItemType['type'] | undefined,
+      sortOrder: 'asc' | 'desc' | undefined, 
     ) => {
 
     if (dataFromAPI === null) {
@@ -26,30 +24,30 @@ export default async function Home({
 
     let dataToPrepare = [...dataFromAPI];
 
-    if (sort) {
+    if (filter) {
+      dataToPrepare = dataToPrepare.filter(item => item.type === filter)
+    };
+
+    if (sortOrder) {
       switch (sortOrder) {
         case 'asc':
           dataToPrepare = dataToPrepare
-          .sort((item1, item2) => item1.abundance - item2.abundance);
+            .sort((item1, item2) => item1.abundance - item2.abundance);
         
           break;
 
         case 'desc':
           dataToPrepare = dataToPrepare
-          .sort((item1, item2) => item2.abundance - item1.abundance);
+            .sort((item1, item2) => item2.abundance - item1.abundance);
 
           break;
       }
     };
 
-    if (filter) {
-      dataToPrepare = dataToPrepare.filter(item => item.type === filter)
-    };
-
     return dataToPrepare;
   }
 
-  const preparedData = handlePrepareData(sort, sortOrder, filter);
+  const preparedData = handlePrepareData(filter, sortOrder);
 
   console.log(preparedData);
 
@@ -59,10 +57,19 @@ export default async function Home({
     );
   }
 
+  if(preparedData.length === 0) {
+    return (
+      <div>No items were found :/</div>
+    );
+  }
+
   return (
-    <div>
-      <FilterSortBar />
-      <div>
+    <div className='flex flex-col gap-5'>
+      <div className='mx-10 sticky top-25 z-10 bg-background'>
+        <FilterSortBar />
+      </div>
+
+      <div className='flex flex-col gap-5 mx-10'>
         {
           preparedData.map((item) => {
             return (
@@ -74,5 +81,3 @@ export default async function Home({
     </div>
   );
 }
-
-// ношпа рис гречка роліні в атб а в стіку квашену капусту і помідори, синій лосось сухарі, масло 1часник
