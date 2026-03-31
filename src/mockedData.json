@@ -1,0 +1,88 @@
+{
+  "microorganisms": [
+    {
+      "id": 1,
+      "name": "Cutibacterium acnes",
+      "type": "bacteria",
+      "abundance": 32,
+      "role": "beneficial"
+    },
+    {
+      "id": 2,
+      "name": "Staphylococcus epidermidi",
+      "type": "bacteria",
+      "abundance": 24,
+      "role": "beneficial"
+    },
+    {
+      "id": 3,
+      "name": "Malassezia globos",
+      "type": "fungi",
+      "abundance": 18,
+      "role": "neutral"
+    },
+    {
+      "id": 4,
+      "name": "Candida albicans",
+      "type": "fungi",
+      "abundance": 6,
+      "role": "pathogenic"
+    },
+    {
+      "id": 5,
+      "name": "Cutibacterium acnes 2",
+      "type": "bacteria",
+      "abundance": 32,
+      "role": "beneficial"
+    },
+    {
+      "id": 6,
+      "name": "Staphylococcus epidermidi 2",
+      "type": "bacteria",
+      "abundance": 24,
+      "role": "beneficial"
+    },
+    {
+      "id": 7,
+      "name": "Malassezia globos 2",
+      "type": "fungi",
+      "abundance": 18,
+      "role": "neutral"
+    },
+    {
+      "id": 8,
+      "name": "Candida albicans 2",
+      "type": "fungi",
+      "abundance": 6,
+      "role": "pathogenic"
+    },
+    {
+      "id": 9,
+      "name": "Cutibacterium acnes 3",
+      "type": "bacteria",
+      "abundance": 32,
+      "role": "beneficial"
+    },
+    {
+      "id": 10,
+      "name": "Staphylococcus epidermidi 3",
+      "type": "bacteria",
+      "abundance": 24,
+      "role": "beneficial"
+    },
+    {
+      "id": 11,
+      "name": "Malassezia globos 3",
+      "type": "fungi",
+      "abundance": 18,
+      "role": "neutral"
+    },
+    {
+      "id": 12,
+      "name": "Candida albicans 3",
+      "type": "fungi",
+      "abundance": 6,
+      "role": "pathogenic"
+    }
+  ]
+}
